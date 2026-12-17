@@ -1,6 +1,5 @@
 {
-  "id": "./",
-  "name": "مدیریت تورلیدر امین فرطوسی",
+  "name": "مدیریت تورلیدر | امین فرطوسی",
   "short_name": "مدیریت تورلیدر",
   "lang": "fa",
   "dir": "rtl",
@@ -11,15 +10,15 @@
   "theme_color": "#101827",
   "icons": [
     {
-      "src": "./icon-192.svg",
+      "src": "./icon-192.webp",
       "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/webp",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.svg",
+      "src": "./icon-512.webp",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/webp",
       "purpose": "any"
     }
   ]
