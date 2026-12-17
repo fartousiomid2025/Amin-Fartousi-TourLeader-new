@@ -1,0 +1,306 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><title>مدیریت تورلیدر</title><style>
+:root{--bg:#0b1220;--p:#131e30;--p2:#1a2940;--line:#293950;--t:#edf3fb;--m:#9aabc1;--gold:#e5b95c;--green:#25b77a;--red:#f05c65}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111d30,#080e18 65%);color:var(--t);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}header{padding:22px 18px;background:linear-gradient(135deg,#182943,#101827);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand-header{text-align:center;padding:24px 18px 22px}.brand-header h1{font-size:clamp(25px,4vw,34px);font-weight:900;letter-spacing:.2px;margin:0;color:var(--gold);text-shadow:0 2px 16px rgba(212,175,55,.18)}h1{font-size:21px;margin:0 0 6px;color:var(--gold)}header p,.muted,small{color:var(--m);font-size:12px}header p{margin:0}nav{display:flex;gap:8px;padding:12px;overflow:auto;background:#0d1625;position:sticky;top:76px;z-index:4}nav button{white-space:nowrap;border:1px solid var(--line);background:var(--p);color:var(--m);padding:11px 16px;border-radius:12px}nav button.active{background:var(--gold);color:#182130;font-weight:bold}main{max-width:900px;margin:auto;padding:14px}.section{display:none}.section.active{display:block}.card{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px}h2{font-size:17px;margin:0 0 14px}h3{font-size:15px;color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.field.full{grid-column:1/-1}label{font-size:12px;color:var(--m)}input{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:#0d1726;color:var(--t);padding:12px;font:inherit;font-size:14px}input:focus{outline:1px solid var(--gold)}textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:#0d1726;color:var(--t);padding:12px;font:inherit;font-size:14px;resize:vertical}textarea:focus{outline:1px solid var(--gold)}button{cursor:pointer;font:inherit}.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--gold);color:#172131;font-weight:700;font-size:13px}.btn.secondary{background:var(--p2);border:1px solid var(--line);color:var(--t)}.btn.danger{background:#51232d;color:#ffdce0}.btn.green{background:#15583f;color:#d9ffed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.route{color:var(--gold);font-weight:600}.customer{border:1px solid var(--line);background:#101a2a;border-radius:13px;padding:13px;margin:10px 0}.customer.settled{border-color:#218c63;background:linear-gradient(120deg,#10291f,#101a2a)}.customer-head,.run-item{display:flex;justify-content:space-between;align-items:center;gap:8px}.customer-head{margin-bottom:10px}.passenger-count{color:var(--green);font-size:12px;font-weight:800;white-space:nowrap}.status{font-size:11px;padding:5px 9px;border-radius:20px;background:#51232d;color:#ffbfc4}.status.ok{background:#14583f;color:#b9ffdc}.balance{font-weight:800;color:var(--red)}.balance.zero{color:var(--green)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.stat{background:#0d1726;border:1px solid var(--line);border-radius:11px;padding:10px;text-align:center}.stat b{display:block;font-size:14px;color:var(--gold);margin-top:5px}.stat span{font-size:11px;color:var(--m)}.empty{text-align:center;padding:30px 12px;color:var(--m);font-size:13px}@media(max-width:560px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding-top:18px}nav{top:72px}}
+.date-wrap{display:flex;gap:7px}.date-wrap input{flex:1;min-width:0}.date-open{white-space:nowrap;padding-inline:12px}.jalali-picker{margin-top:8px;padding:12px;background:#0d1726;border:1px solid var(--line);border-radius:13px}.jalali-picker[hidden]{display:none}.jalali-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.jalali-head button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 12px}.jalali-month{font-weight:700;color:var(--gold)}.jalali-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.jalali-grid span{font-size:11px;color:var(--muted);padding:5px 0}.jalali-grid button{border:1px solid transparent;background:var(--panel);color:var(--text);border-radius:8px;padding:9px 0}.jalali-grid button.selected{background:var(--gold);color:#182130;font-weight:800}.jalali-grid button.today{border-color:var(--gold)}.jalali-foot{display:flex;justify-content:space-between;margin-top:10px}
+
+.new-run-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:transparent;border:0;color:var(--gold);font-size:17px;font-weight:800;text-align:right;padding:2px 0;cursor:pointer}.new-run-toggle #formTitle{display:block}.toggle-mark{width:30px;height:30px;flex:0 0 30px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;background:var(--p2);color:var(--t);font-size:20px}.new-run-card #newRunBody{padding-top:16px}.new-run-card #newRunBody[hidden]{display:none}.new-run-card.edit-mode .run-meta{display:none}.new-run-card.edit-mode .grid{grid-template-columns:1fr}
+.passenger-fullscreen{position:fixed!important;inset:0!important;z-index:100!important;display:block!important;overflow:auto!important;margin:0!important;padding:18px!important;background:#0b1220!important;border:0!important;border-radius:0!important;max-height:100dvh!important}.passenger-fullscreen .passenger-back{position:sticky;top:0;z-index:2;width:100%;margin-bottom:12px}
+</style></head><body><header class="brand-header"><h1>امین فرطوسی</h1></header><nav><button class="active" data-tab="runs">اجراها</button><button data-tab="done">اجراهای انجام شده</button><button data-tab="finance">مالی</button><button data-tab="customers">مشتریان</button><button data-tab="costs">هزینه‌ها</button></nav><main>
+<section id="runs" class="section active"><div class="card new-run-card"><button type="button" class="new-run-toggle" id="newRunToggle" aria-expanded="false"><span id="formTitle">تور جدید</span><span class="toggle-mark" id="newRunMark">＋</span></button><div id="newRunBody" hidden><div class="grid"><div class="field run-meta"><label>عنوان / نام تور</label><input id="tourName" placeholder="مثلاً تور وان و استانبول"></div><div class="field run-meta"><label>تاریخ اجرا (شمسی)</label><div class="date-wrap"><input id="tourDate" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۶" autocomplete="off" readonly><button type="button" class="btn secondary date-open" id="openJalali">انتخاب تاریخ</button></div><div id="jalaliPicker" class="jalali-picker" hidden></div></div><div class="field full run-meta"><label>مسیر</label><input id="tourRoute" placeholder="تهران ← وان ← استانبول"></div><div class="field run-meta"><label>قیمت تور برای هر نفر (تومان)</label><input id="tourPrice" type="number" min="0" inputmode="numeric" placeholder="مثلاً ۵۰۰۰۰۰۰"></div><div class="field run-meta"><label>یادداشت</label><input id="tourNote" placeholder="توضیحات اختیاری"></div></div><div class="actions"><button class="btn" id="saveTour">ذخیره اجرا</button><button class="btn secondary" id="cancelEdit" style="display:none">انصراف از ویرایش</button></div><p class="muted">پس از ذخیره اجرا، مسافران را از بخش «گردش مالی مسافران و لیست» به همان اجرا اضافه کن.</p></div></div><div id="activeRuns"></div></section>
+<section id="done" class="section"><div id="doneRuns"></div></section><section id="customers" class="section"><div id="customerDirectory"></div></section><section id="finance" class="section"><div id="financeList"></div></section><section id="costs" class="section"><div class="card"><h2>ثبت هزینه تور</h2><div class="grid"><div class="field full"><label>مربوط به کدام اجرا؟</label><select id="costRun"></select></div><div class="field"><label>عنوان هزینه</label><input id="costTitle" placeholder="مثلاً اتوبوس، ناهار، بیمه"></div><div class="field"><label>مبلغ (تومان)</label><input id="costAmount" type="number" min="1" placeholder="مبلغ هزینه"></div><div class="field"><label>تاریخ هزینه (شمسی)</label><div class="date-wrap"><input id="costDate" type="text" placeholder="انتخاب تاریخ شمسی" readonly><button type="button" class="btn secondary date-open" id="openCostCalendar" aria-label="باز کردن تقویم شمسی">📅 انتخاب روز</button></div><div id="costJalaliPicker" class="jalali-picker" hidden></div></div><div class="field full"><label>توضیحات (اختیاری)</label><textarea id="costDesc" rows="2"></textarea></div></div><div class="actions"><button class="btn" onclick="addTourCost()">ثبت هزینه</button></div></div><div id="costList"></div></section></main>
+<script>
+const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('fa-IR').format(Math.max(0,Number(n)||0))+' تومان';let data;try{data=JSON.parse(localStorage.getItem('tour_manager_v1'))||{runs:[],done:[]}}catch(e){data={runs:[],done:[]}}data.done=data.done||[];data.costs=data.costs||[];let editing=null;const setNewRunOpen=open=>{$('newRunBody').hidden=!open;$('newRunToggle').setAttribute('aria-expanded',String(open));$('newRunMark').textContent=open?'−':'＋'};$('newRunToggle').onclick=()=>setNewRunOpen($('newRunBody').hidden);
+const save=()=>{
+ const opened=[...document.querySelectorAll('[id^="customers-"]')].filter(el=>el.style.display!=='none').map(el=>({id:el.id.replace('customers-',''),full:el.classList.contains('passenger-fullscreen')}));
+ const active=document.activeElement;
+ const focusInfo=active&&active.dataset&&active.dataset.c?{c:active.dataset.c,k:active.dataset.k,start:active.selectionStart,end:active.selectionEnd}:null;
+ try{
+   localStorage.setItem('tour_manager_v1',JSON.stringify(data));
+   const status=$('saveStatus');
+   if(status){status.textContent='✓ همه تغییرات ذخیره شد';status.style.color='var(--green)';}
+ }
+ catch(e){
+   const status=$('saveStatus');
+   if(status){status.textContent='! ذخیره ناموفق؛ فضای ذخیره‌سازی را بررسی کنید';status.style.color='var(--red)';}
+   alert('ذخیره‌سازی ناموفق بود؛ فضای دستگاه یا اجازه ذخیره‌سازی مرورگر را بررسی کن.');
+ }
+ render();
+ opened.forEach(item=>{const panel=$('customers-'+item.id);if(panel){panel.style.display='block';if(item.full)panel.classList.add('passenger-fullscreen');const run=[...data.runs,...data.done].find(x=>x.id===item.id);if(run)bindPassengerInputs(panel,run)}});
+ if(focusInfo){const target=document.querySelector(`[data-c="${focusInfo.c}"][data-k="${focusInfo.k}"]`);if(target){target.focus({preventScroll:true});try{if(focusInfo.start!==null&&focusInfo.end!==null)target.setSelectionRange(focusInfo.start,focusInfo.end)}catch(e){}}}
+},esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),newCustomer=()=>({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),first:'',last:'',phone:'',price:0,discount:0,paid:0}),total=c=>Math.max(0,(+c.price||0)-(+c.discount||0)),balance=c=>Math.max(0,total(c)-(+c.paid||0)),settled=c=>total(c)>0&&balance(c)===0;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});function clearForm(){
+ editing=null;
+ $('tourName').value='';$('tourDate').value='';$('tourRoute').value='';
+ $('tourPrice').value='';$('tourNote').value='';
+ $('formTitle').textContent='تور جدید';
+ document.querySelector('.new-run-card').classList.remove('edit-mode');
+ setNewRunOpen(false);
+ $('saveTour').textContent='ذخیره اجرا';
+ $('cancelEdit').style.display='none';
+}
+$('cancelEdit').onclick=clearForm;
+
+$('saveTour').onclick=()=>{
+ const name=$('tourName').value.trim();
+ const date=String($('tourDate').value||'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).trim();
+ const tourPrice=Math.max(0,Number($('tourPrice').value)||0);
+ if(!name)return alert('لطفاً نام تور را وارد کنید.');
+ if(!date)return alert('لطفاً تاریخ اجرای تور را انتخاب کنید.');
+ if(editing){
+   const r=[...data.runs,...data.done].find(x=>x.id===editing);
+   if(!r)return alert('اجرای موردنظر پیدا نشد.');
+   alert('برای افزودن مسافر، از بخش «ثبت مسافر جدید» داخل لیست همان اجرا استفاده کن.');
+   clearForm();
+   return;
+ }
+ const r={
+   id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2)),
+   name,
+   date,
+   route:$('tourRoute').value.trim(),
+   note:$('tourNote').value.trim(),
+   tourPrice,
+   customers:[],
+   status:'active'
+ };
+ data.runs.unshift(r);
+ try{
+   localStorage.setItem('tour_manager_v1',JSON.stringify(data));
+ }catch(e){
+   data.runs=data.runs.filter(x=>x.id!==r.id);
+   return alert('ذخیره اجرا انجام نشد. اجازه ذخیره‌سازی مرورگر یا فضای دستگاه را بررسی کن.');
+ }
+ render();
+ clearForm();
+ const status=$('saveStatus');
+ if(status){status.textContent='✓ اجرا ذخیره شد';status.style.color='var(--green)';}
+ alert('اجرا با موفقیت ذخیره شد و در فهرست تورهای در حال اجرا قرار گرفت.');
+};
+
+function editRun(id){
+ const r=[...data.runs,...data.done].find(x=>x.id===id);
+ if(!r)return;
+ editing=id;
+ $('formTitle').textContent='افزودن مسافر به اجرای ثبت‌شده';
+ document.querySelector('.new-run-card').classList.add('edit-mode');
+ setNewRunOpen(true);
+ $('saveTour').textContent='ذخیره اجرا';
+ $('cancelEdit').style.display='inline-block';
+ document.querySelector('[data-tab="runs"]').click();
+ scrollTo({top:0,behavior:'smooth'});
+}
+function customerHTML(c,i,r){
+ const fullName=((c.first||'')+' '+(c.last||'')).trim();
+ const role=c.leader?'سرگروه / پرداخت‌کننده':c.groupLeaderId?'عضو گروه':'مسافر مستقل';
+ const displayName=fullName||'بدون نام';
+ const groupCount=c.leader?Math.max(1,Number(c.groupSize)||1):1;
+ return `<div class="customer"><div class="customer-head"><strong>${esc(displayName)}${c.leader?` · ${money(groupCount).replace(' تومان','')} نفر`:''}</strong><span class="status ${c.leader?'ok':''}">${role}</span></div><div class="grid"><div class="field"><label>نام و نام خانوادگی</label><input value="${esc(fullName)}" placeholder="نام و نام خانوادگی" data-c="${c.id}" data-k="fullName"></div><div class="field"><label>شماره تماس (اختیاری)</label><input type="tel" value="${esc(c.phone)}" placeholder="09..." data-c="${c.id}" data-k="phone"></div><div class="field"><label>نوع مسافر</label><select data-c="${c.id}" data-k="leader"><option value="" ${!c.leader&&!c.groupLeaderId?'selected':''}>مسافر مستقل</option><option value="yes" ${c.leader?'selected':''}>سرگروه / پرداخت‌کننده</option>${(r?.customers||[]).filter(x=>x.leader&&x.id!==c.id).map(x=>`<option value="${x.id}" ${c.groupLeaderId===x.id?'selected':''}>عضو گروهِ ${esc(((x.first||'')+' '+(x.last||'')).trim()||'سرگروه')}</option>`).join('')}</select></div>${c.leader?`<div class="field"><label>تعداد نفرات گروه (با احتساب سرگروه)</label><input type="number" min="1" max="${r.customers.length}" value="${Math.max(1,Math.min(r.customers.length,Number(c.groupSize)||1))}" data-c="${c.id}" data-k="groupSize"></div>`:''}</div><div class="actions"><button type="button" class="btn ${c.registered?'green':'secondary'}" onclick="registerPassenger('${r.id}','${c.id}')">${c.registered?'ثبت شد ✓':'ثبت مسافر'}</button></div></div>`;
+}
+function card(r,done=false){let paid=r.customers.reduce((s,c)=>s+(+c.paid||0),0),owed=r.customers.reduce((s,c)=>s+balance(c),0),filled=r.customers.filter(c=>(c.first||c.last||'').trim()).length,costTotal=(data.costs||[]).filter(x=>x.runId===r.id).reduce((s,x)=>s+(Number(x.amount)||0),0),leaders=r.customers.filter(c=>!c.groupLeaderId),due=leaders.reduce((sum,c)=>{const members=r.customers.filter(x=>x.groupLeaderId===c.id);return sum+[c,...members].reduce((v,x)=>v+total(x),0)},0),profit=due-costTotal;return `<div class="card"><div class="run-item"><div><strong>${esc(r.name)}</strong><div class="muted">${esc(r.date||'بدون تاریخ')}</div><div class="route">${esc(r.route||'مسیر ثبت نشده')}</div></div><span class="passenger-count">مسافرین: ${r.customers.filter(c=>c.registered).length}</span><span class="status ${done?'ok':''}">${done?'انجام‌شده':'در حال اجرا'}</span></div><div class="actions"><button class="btn secondary" onclick="toggleCustomers('${r.id}')">☷ لیست مسافرین</button><button class="btn" onclick="exportRunPDF('${r.id}')">خروجی بیلان PDF</button>${done?`<button class="btn secondary" onclick="restoreRun('${r.id}')">بازگرداندن</button>`:`<button class="btn green" onclick="completeRun('${r.id}')">اتمام تور</button>`}<button class="btn danger" onclick="deleteRun('${r.id}')">حذف اجرا</button></div><div id="customers-${r.id}" style="display:none;margin-top:14px"><h3>گردش مالی مسافران · ${esc(r.name)}</h3><button class="btn secondary passenger-back" type="button" onclick="closePassengerPage('${r.id}')">← بازگشت به صفحه اصلی</button><div class="run-item"><h3>فهرست مسافران</h3><button class="btn danger" type="button" onclick="closePassengerPage('${r.id}')">بستن فهرست</button></div><p class="muted">در این فهرست فقط سرگروه‌ها و مسافران مستقل نمایش داده می‌شوند؛ اعضای گروه جداگانه ردیف نمی‌شوند.</p>${r.customers.filter(c=>!c.groupLeaderId).map((c,i)=>customerHTML(c,i,r)).join('')}<div class="customer"><h3>ثبت مسافر جدید</h3><div class="grid"><div class="field"><label>نام و نام خانوادگی</label><input id="newPName-${r.id}" placeholder="نام و نام خانوادگی"></div><div class="field"><label>شماره تماس (اختیاری)</label><input id="newPPhone-${r.id}" type="tel" placeholder="09..."></div><div class="field"><label>نوع ثبت‌نام</label><select id="newPRole-${r.id}"><option value="single">مسافر مستقل</option><option value="group" selected>سرگروه / پرداخت‌کننده</option></select></div><div class="field"><label>تعداد نفرات (با احتساب سرگروه)</label><input id="newPCount-${r.id}" type="number" min="1" value="1"></div></div><div class="actions"><button class="btn green" onclick="addPassengerFromList('${r.id}')">ثبت در لیست مسافرین</button></div></div></div></div>`}
+function settleLeaderGroup(runId,leaderId){
+ const run=data.runs.find(x=>x.id===runId)||(data.done||[]).find(x=>x.id===runId);
+ if(!run)return;
+ const leader=run.customers.find(x=>x.id===leaderId);
+ if(!leader||!leader.leader)return;
+ const group=run.customers.filter(x=>x.id===leaderId||x.groupLeaderId===leaderId);
+ if(!confirm('تسویه کل گروه ثبت شود؟ مانده سرگروه و اعضای متصل به او صفر می‌شود.'))return;
+ group.forEach(c=>{c.paid=total(c);});
+ save();
+}
+function applyLeaderDefaults(run){
+ const leaders=run.customers.filter(c=>c.leader);
+ leaders.forEach(leader=>{
+  const wanted=Math.max(1,Math.min(run.customers.length,Number(leader.groupSize)||1));
+  leader.groupSize=wanted;
+  let members=run.customers.filter(c=>c.groupLeaderId===leader.id);
+  let needed=wanted-1;
+  if(members.length>needed){
+   members.slice(needed).forEach(c=>{c.groupLeaderId='';});
+   members=members.slice(0,needed);
+  }
+  if(members.length<needed){
+   const available=run.customers.filter(c=>c.id!==leader.id&&!c.leader&&!c.groupLeaderId&&!String(c.first||'').trim()&&!String(c.last||'').trim());
+   available.slice(0,needed-members.length).forEach(c=>{c.groupLeaderId=leader.id;members.push(c);});
+  }
+  members.forEach(c=>{
+   c.first=((leader.first||'')+' '+(leader.last||'')).trim();c.last='';
+   c.price=Math.max(0,Number(run.tourPrice)||0);
+  });
+ });
+}
+function registerPassenger(runId,customerId){
+ const run=[...data.runs,...data.done].find(x=>x.id===runId);
+ if(!run)return;
+ const passenger=run.customers.find(x=>x.id===customerId);
+ if(!passenger)return;
+ const name=String(passenger.first||'').trim();
+ if(!name)return alert('ابتدا نام و نام خانوادگی مسافر را وارد کنید.');
+ const isLeader=!!passenger.leader;
+ if(isLeader){
+  applyLeaderDefaults(run);
+  passenger.registered=true;
+  run.customers.filter(x=>x.groupLeaderId===passenger.id).forEach(x=>{x.registered=true;});
+ }else{
+  passenger.registered=true;
+ }
+ save();
+ if(isLeader){
+  const remaining=run.customers.some(x=>!x.registered&&!x.groupLeaderId);
+  if(!remaining)closePassengerPage(runId);
+ }
+}
+function bindPassengerInputs(el,r){
+ el.querySelectorAll('[data-c]').forEach(input=>input.onchange=()=>{
+  let c=r.customers.find(x=>x.id===input.dataset.c),k=input.dataset.k;
+  if(!c)return;
+  if(k==='leader'){
+   if(input.value==='yes'){c.leader=true;c.groupLeaderId='';c.groupSize=Math.max(1,Number(c.groupSize)||1);}
+   else{c.leader=false;c.groupLeaderId=input.value||'';}
+  }else if(k==='groupSize'){
+   c.groupSize=Math.max(1,Math.min(r.customers.length,Number(input.value)||1));
+  }else if(k==='fullName'){
+   c.first=input.value.trim();c.last='';
+  }else if(['discount','paid'].includes(k)){
+   c[k]=Math.max(0,Number(input.value)||0);
+  }else{
+   c[k]=input.value;
+  }
+  applyLeaderDefaults(r);
+  save();
+ });
+}
+function openPassengerPage(id){
+ let panel=$('customers-'+id);
+ if(!panel)return;
+ panel.style.display='block';panel.classList.add('passenger-fullscreen');
+ let run=[...data.runs,...data.done].find(x=>x.id===id);if(run)bindPassengerInputs(panel,run);
+}
+function closePassengerPage(id){let panel=$('customers-'+id);if(!panel)return;panel.classList.remove('passenger-fullscreen');panel.style.display='none'}
+function addReceipt(runId,leaderId,input){
+ const file=input.files&&input.files[0];if(!file)return;
+ if(file.size>4*1024*1024){alert('حجم فیش نباید بیشتر از ۴ مگابایت باشد.');input.value='';return;}
+ const run=[...data.runs,...data.done].find(x=>x.id===runId),leader=run&&run.customers.find(x=>x.id===leaderId);if(!leader)return;
+ const reader=new FileReader();reader.onload=()=>{leader.receipts=leader.receipts||[];leader.receipts.push({name:file.name,type:file.type||'application/octet-stream',data:reader.result,addedAt:new Date().toISOString()});try{save()}catch(e){alert('ذخیره فیش انجام نشد. فضای ذخیره‌سازی دستگاه کافی نیست.')}};reader.onerror=()=>alert('خواندن فایل با خطا مواجه شد.');reader.readAsDataURL(file);
+}
+function toggleCustomers(id){
+ let el=$('customers-'+id);
+ if(!el)return;
+ const isOpen=el.style.display!=='none' && getComputedStyle(el).display!=='none';
+ if(isOpen){closePassengerPage(id);return;}
+ el.style.display='block';
+ el.classList.remove('passenger-fullscreen');
+ let r=[...data.runs,...data.done].find(x=>x.id===id);
+ if(r)bindPassengerInputs(el,r);
+}
+
+function exportRunPDF(id){
+ const run=[...(data.runs||[]),...(data.done||[])].find(x=>x.id===id);if(!run)return alert('اجرای موردنظر پیدا نشد.');
+ const customers=run.customers||[],leaders=customers.filter(c=>!c.groupLeaderId);
+ const rows=leaders.map((c,i)=>{const members=customers.filter(x=>x.groupLeaderId===c.id),group=[c,...members],qty=c.leader?Math.max(1,Number(c.groupSize)||members.length+1):1;const due=group.reduce((v,x)=>v+total(x),0),paid=group.reduce((v,x)=>v+(Number(x.paid)||0),0),remaining=Math.max(0,due-paid);return {c,group,qty,due,paid,remaining,index:i+1}});
+ const totalDue=rows.reduce((v,x)=>v+x.due,0),totalPaid=rows.reduce((v,x)=>v+x.paid,0),totalDiscount=customers.reduce((v,c)=>v+(Number(c.discount)||0),0),totalBalance=Math.max(0,totalDue-totalPaid),passengerCount=customers.length,runCosts=(data.costs||[]).filter(x=>x.runId===id),costTotal=runCosts.reduce((v,x)=>v+(Number(x.amount)||0),0);
+ const details=rows.map(x=>{const c=x.c;const payments=c.payments||[];return `<tr><td>${x.index}</td><td>${esc(((c.first||'')+' '+(c.last||'')).trim()||'بدون نام')}</td><td>${esc(c.phone||'—')}</td><td>${x.qty}</td><td>${money(Number(c.price)||Number(run.tourPrice)||0)}</td><td>${money(x.due+x.group.reduce((v,m)=>v+(Number(m.discount)||0),0))}</td><td>${money(x.group.reduce((v,m)=>v+(Number(m.discount)||0),0))}</td><td>${money(x.due)}</td><td>${money(x.paid)}</td><td>${money(x.remaining)}</td></tr><tr><td colspan="9" class="sub"><b>ریز پرداخت‌ها:</b> ${payments.length?payments.map((p,j)=>`${j+1}) ${money(p.amount)} | ${new Date(p.date).toLocaleString('fa-IR')} ${p.description?'| '+esc(p.description):''} ${p.receipt?'| فیش: '+esc(p.receipt.name):''}`).join('<br>'):'پرداختی ثبت نشده'}</td></tr>`}).join('');
+ const win=window.open('','_blank');if(!win)return alert('برای تهیه PDF، اجازه بازشدن پنجره جدید را در مرورگر فعال کنید.');
+ win.document.open();win.document.write(`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>بیلان ${esc(run.name)}</title><style>body{font-family:Tahoma,Arial,sans-serif;color:#18212f;padding:24px;line-height:1.8}h1{font-size:22px;margin:0 0 8px}.meta,.summary{border:1px solid #ccd3dc;border-radius:8px;padding:12px;margin:12px 0}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.summary b{display:block;font-size:15px;margin-top:4px}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:11px}th,td{border:1px solid #cbd2dc;padding:7px;text-align:right}th{background:#edf1f5}.sub{background:#f7f8fa;color:#394454}.foot{margin-top:20px;font-size:10px;color:#667085}@media print{body{padding:0}@page{size:A4 landscape;margin:12mm}}</style></head><body><h1>بیلان کامل تور: ${esc(run.name||'بدون عنوان')}</h1><div class="meta">تاریخ اجرا: ${esc(run.date||'ثبت نشده')}<br>مسیر: ${esc(run.route||'ثبت نشده')}<br>یادداشت: ${esc(run.note||'—')}<br>قیمت پایه هر نفر: ${money(run.tourPrice||0)}</div><div class="summary"><div>تعداد کل مسافران<b>${money(passengerCount)} نفر</b></div><div>مجموع مبلغ تور پس از تخفیف<b>${money(totalDue)}</b></div><div>مجموع تخفیف‌ها<b>${money(totalDiscount)}</b></div><div>مجموع دریافتی<b>${money(totalPaid)}</b></div><div>مانده کل<b>${money(totalBalance)}</b></div><div>مجموع هزینه‌ها<b>${money(costTotal)}</b></div><div>خالص پس از هزینه‌ها<b>${money(totalPaid-costTotal)}</b></div></div><h3>هزینه‌های اجرا</h3><table><thead><tr><th>عنوان</th><th>تاریخ</th><th>مبلغ</th><th>توضیحات</th></tr></thead><tbody>${runCosts.map(c=>`<tr><td>${esc(c.title)}</td><td>${esc(c.date||'بدون تاریخ')}</td><td>${money(c.amount)}</td><td>${esc(c.description||'—')}</td></tr>`).join('')||'<tr><td colspan="4">هزینه‌ای ثبت نشده است</td></tr>'}</tbody></table><h3>ریز حساب سرگروه‌ها و مسافران مستقل</h3><table><thead><tr><th>#</th><th>نام مشتری / سرگروه</th><th>تلفن</th><th>تعداد</th><th>قیمت هر نفر</th><th>مبلغ قبل از تخفیف</th><th>تخفیف</th><th>مبلغ نهایی</th><th>پرداخت‌شده</th><th>مانده</th></tr></thead><tbody>${details}</tbody><tfoot><tr><th colspan="3">جمع کل</th><th>${money(passengerCount)}</th><th>—</th><th>${money(totalDue+totalDiscount)}</th><th>${money(totalDiscount)}</th><th>${money(totalDue)}</th><th>${money(totalPaid)}</th><th>${money(totalBalance)}</th></tr></tfoot></table><div class="foot">گزارش تهیه‌شده از نرم‌افزار مدیریت تورلیدر · برای ذخیره به PDF از گزینه Save as PDF در پنجره چاپ استفاده کنید.</div><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);win.document.close();
+}
+
+function addPassengerFromList(runId){
+ const run=[...data.runs,...data.done].find(x=>x.id===runId);if(!run)return;
+ const name=$('newPName-'+runId).value.trim(),phone=$('newPPhone-'+runId).value.trim(),role=$('newPRole-'+runId).value,count=Math.max(1,Math.floor(Number($('newPCount-'+runId).value)||1));
+ if(!name)return alert('نام و نام خانوادگی را وارد کنید.');
+ const leader={...newCustomer(),first:name,last:'',phone,price:Number(run.tourPrice)||0,leader:role==='group',groupSize:role==='group'?count:1,registered:true};
+ if(role==='group'&&count>1){run.customers.push(leader);for(let i=1;i<count;i++){run.customers.push({...newCustomer(),first:name,last:'',phone:'',price:Number(run.tourPrice)||0,groupLeaderId:leader.id,registered:true});}}
+ else run.customers.push(leader);
+ save();const panel=$('customers-'+runId);if(panel){panel.style.display='block';panel.classList.add('passenger-fullscreen');const updated=[...data.runs,...data.done].find(x=>x.id===runId);if(updated)bindPassengerInputs(panel,updated);}
+}
+// تقویم شمسی مستقل برای ثبت تاریخ هزینه
+const costFaFmt=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'});
+const costEnFmt=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'});
+const costParts=d=>Object.fromEntries(costEnFmt.formatToParts(d).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]));
+const costMonthNames=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+let costCalendarYear,costCalendarMonth;
+function findCostMonthStart(y,m){const now=new Date();for(let delta=-370;delta<=370;delta++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+delta);const q=costParts(d);if(q.year===y&&q.month===m&&q.day===1)return d;}return new Date();}
+function costDateString(d){const q=costParts(d);return [q.year,q.month,q.day].map((v)=>String(v).padStart(2,'0')).join('/').replace(/[0-9]/g,c=>'۰۱۲۳۴۵۶۷۸۹'[Number(c)]);}
+function renderCostCalendar(){const box=$('costJalaliPicker');if(!box)return;const first=findCostMonthStart(costCalendarYear,costCalendarMonth);const count=costParts(new Date(first.getFullYear(),first.getMonth(),first.getDate()+40)).month===costCalendarMonth?31:((costParts(new Date(first.getFullYear(),first.getMonth(),first.getDate()+31)).month===costCalendarMonth)?32:31);let days=0;for(let i=1;i<=32;i++){const q=costParts(new Date(first.getFullYear(),first.getMonth(),first.getDate()+i-1));if(q.year===costCalendarYear&&q.month===costCalendarMonth)days=i;}const offset=(first.getDay()+1)%7;const selected=$('costDate').value;let html='<div class="jalali-head"><button type="button" id="costPrevMonth">‹</button><strong class="jalali-month">'+costMonthNames[costCalendarMonth-1]+' '+String(costCalendarYear).replace(/[0-9]/g,c=>'۰۱۲۳۴۵۶۷۸۹'[Number(c)])+'</strong><button type="button" id="costNextMonth">›</button></div><div class="jalali-grid">'+['ش','ی','د','س','چ','پ','ج'].map(x=>'<span>'+x+'</span>').join('');for(let i=0;i<offset;i++)html+='<span></span>';for(let day=1;day<=days;day++){const d=new Date(first.getFullYear(),first.getMonth(),first.getDate()+day-1),val=costDateString(d);html+='<button type="button" data-cost-day="'+day+'" class="'+(val===selected?'selected':'')+'">'+String(day).replace(/[0-9]/g,c=>'۰۱۲۳۴۵۶۷۸۹'[Number(c)])+'</button>';}html+='</div><div class="jalali-foot"><button type="button" class="btn secondary" id="costCalendarToday">امروز</button><button type="button" class="btn secondary" id="costCalendarClose">بستن</button></div>';box.innerHTML=html;$('costPrevMonth').onclick=()=>{costCalendarMonth--;if(costCalendarMonth<1){costCalendarMonth=12;costCalendarYear--;}renderCostCalendar()};$('costNextMonth').onclick=()=>{costCalendarMonth++;if(costCalendarMonth>12){costCalendarMonth=1;costCalendarYear++;}renderCostCalendar()};box.querySelectorAll('[data-cost-day]').forEach(b=>b.onclick=()=>{const d=new Date(first.getFullYear(),first.getMonth(),first.getDate()+Number(b.dataset.costDay)-1);$('costDate').value=costDateString(d);box.hidden=true;});$('costCalendarToday').onclick=()=>{$('costDate').value=costDateString(new Date());box.hidden=true};$('costCalendarClose').onclick=()=>box.hidden=true;}
+$('openCostCalendar').onclick=()=>{const d=new Date(),q=costParts(d);costCalendarYear=q.year;costCalendarMonth=q.month;const current=$('costDate').value.match(/[0-9۰-۹]+/g);if(current&&current.length>=2){const nums=current.map(x=>Number(x.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c))));if(nums[0]>1000&&nums[1]>=1&&nums[1]<=12){costCalendarYear=nums[0];costCalendarMonth=nums[1];}}$('costJalaliPicker').hidden=false;renderCostCalendar();};
+function addTourCost(){const runId=$('costRun').value,title=$('costTitle').value.trim(),amount=Number($('costAmount').value),date=$('costDate').value.trim(),description=$('costDesc').value.trim();if(!runId)return alert('ابتدا یک اجرا انتخاب کنید.');if(!title)return alert('عنوان هزینه را وارد کنید.');if(!Number.isFinite(amount)||amount<=0)return alert('مبلغ معتبر وارد کنید.');data.costs=data.costs||[];data.costs.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),runId,title,amount,date,description,createdAt:new Date().toISOString()});$('costTitle').value='';$('costAmount').value='';$('costDesc').value='';render();$('costRun').value=runId;renderCosts();alert('هزینه ثبت شد.');}
+function deleteTourCost(id){if(!confirm('این هزینه حذف شود؟'))return;data.costs=(data.costs||[]).filter(x=>x.id!==id);save();}
+function renderCosts(){const all=[...data.runs,...data.done],sel=$('costRun'),old=sel.value;sel.innerHTML=all.map(r=>`<option value="${r.id}">${esc(r.name||'اجرای بدون عنوان')} — ${r.done?'انجام‌شده':(data.done.includes(r)?'انجام‌شده':'در حال اجرا')}</option>`).join('');if(all.some(r=>r.id===old))sel.value=old;const costs=data.costs||[];$('costList').innerHTML=all.map(r=>{const list=costs.filter(c=>c.runId===r.id),sum=list.reduce((v,c)=>v+(Number(c.amount)||0),0);return `<div class="card"><h2>${esc(r.name||'اجرای بدون عنوان')} · مجموع هزینه: ${money(sum)}</h2>${list.length?list.map(c=>`<div class="customer"><div class="customer-head"><strong>${esc(c.title)}</strong><strong>${money(c.amount)}</strong></div><div class="muted">${esc(c.date||'بدون تاریخ')} ${c.description?'· '+esc(c.description):''}</div><div class="actions"><button class="btn danger" onclick="deleteTourCost('${c.id}')">حذف هزینه</button></div></div>`).join(''):'<p class="muted">برای این اجرا هنوز هزینه‌ای ثبت نشده است.</p>'}</div>`}).join('')||'<div class="card empty">ابتدا یک اجرا ثبت کنید تا بتوانید هزینه‌های آن را وارد کنید.</div>';}
+function completeRun(id){let r=data.runs.find(x=>x.id===id);if(!r||!confirm('آیا مطمئن هستید این تور به پایان رسیده و بسته شود؟ پس از تأیید، تور به بخش «اجراهای انجام شده» منتقل می‌شود.'))return;data.runs=data.runs.filter(x=>x.id!==id);data.done.unshift(r);save()}function restoreRun(id){let r=data.done.find(x=>x.id===id);if(!r)return;data.done=data.done.filter(x=>x.id!==id);data.runs.unshift(r);save()}function deleteRun(id){if(!confirm('این اجرا و تمام اطلاعات مسافران آن حذف شود؟'))return;data.runs=data.runs.filter(x=>x.id!==id);data.done=data.done.filter(x=>x.id!==id);save()}
+function render(){renderCosts();$('activeRuns').innerHTML=data.runs.length?data.runs.map(r=>card(r)).join(''):'<div class="card empty">هنوز اجرایی ثبت نشده است.</div>';$('doneRuns').innerHTML=data.done.length?data.done.map(r=>card(r,true)).join(''):'<div class="card empty">هنوز اجرایی به پایان نرسیده است.</div>';let all=[...data.runs,...data.done];const directory=all.flatMap(r=>r.customers.filter(c=>!c.groupLeaderId).map(c=>({r,c})));$('customerDirectory').innerHTML=directory.length?`<div class="card"><h2>فهرست مشتریان</h2><p class="muted">سرگروه‌ها و مسافران مستقل ثبت‌شده در تمام اجراها</p>${directory.map(({r,c})=>{const members=c.leader?r.customers.filter(x=>x.groupLeaderId===c.id):[];const group=[c,...members];const qty=c.leader?Math.max(1,Number(c.groupSize)||members.length+1):1;const due=group.reduce((v,x)=>v+total(x),0);const paid=group.reduce((v,x)=>v+(Number(x.paid)||0),0);const remaining=Math.max(0,due-paid);return `<div class="customer"><div class="customer-head"><strong>${esc(((c.first||'')+' '+(c.last||'')).trim()||'مشتری بدون نام')}</strong><button class="btn" type="button" onclick="toggleCustomerShare('${r.id}','${c.id}')">ارسال</button><span class="status ${remaining===0?'ok':''}">${remaining===0?'تسویه':'بدهکار'}</span></div><div class="muted">تور: ${esc(r.name)} · ${esc(r.date||'بدون تاریخ')}</div><div class="run-item"><span>تماس: ${esc(c.phone||'ثبت نشده')}</span><strong>${qty} نفر</strong></div><div class="run-item"><span>مبلغ قبل از تخفیف</span><strong>${money(due+(Number(c.discount)||0))}</strong></div><div class="run-item"><span>تخفیف ثبت‌شده</span><strong>${money(c.discount||0)}</strong></div><div class="run-item"><span>مانده بدهی</span><strong class="balance ${remaining===0?'zero':''}">${money(remaining)}</strong></div><div class="field" style="margin-top:12px"><label>مبلغ تخفیف (تومان)</label><input id="customerDiscount-${r.id}-${c.id}" type="number" min="0" inputmode="numeric" value="${Number(c.discount)||0}" placeholder="مبلغ تخفیف"></div><div class="actions"><button class="btn green" type="button" onclick="saveCustomerDiscount('${r.id}','${c.id}')">ثبت تخفیف</button></div><div id="share-${r.id}-${c.id}" class="actions" style="display:none"><button class="btn green" onclick="shareCustomer('${r.id}','${c.id}','whatsapp')">واتساپ</button><button class="btn secondary" onclick="shareCustomer('${r.id}','${c.id}','telegram')">تلگرام</button><button class="btn secondary" onclick="shareCustomer('${r.id}','${c.id}','sms')">پیامک</button><button class="btn secondary" onclick="shareCustomer('${r.id}','${c.id}','native')">اشتراک‌گذاری</button></div></div>`}).join('')}</div>`:'<div class="card empty">هنوز مشتری‌ای ثبت نشده است.</div>';window.financeAccounts=[];const runGroups=all.map(r=>{const accountMap=new Map();r.customers.filter(c=>!c.groupLeaderId).forEach(c=>{const name=((c.first||'')+' '+(c.last||'')).trim()||'مشتری بدون نام';const key=(name+'|'+String(c.phone||'').trim()).toLocaleLowerCase();let a=accountMap.get(key);if(!a){a={name,phone:c.phone||'',count:0,total:0,paid:0,discount:0,priceSum:0,priceCount:0,entries:[]};accountMap.set(key,a)}let members=c.leader?r.customers.filter(x=>x.groupLeaderId===c.id):[];let group=[c,...members];let qty=c.leader?Math.max(1,Number(c.groupSize)||members.length+1):1;let groupTotal=group.reduce((v,x)=>v+total(x),0);let groupPaid=group.reduce((v,x)=>v+(Number(x.paid)||0),0);let unit=Number(c.price)||Number(r.tourPrice)||0;if(!unit&&qty)unit=groupTotal/qty;a.count+=qty;a.total+=groupTotal;a.paid+=groupPaid;a.discount+=group.reduce((v,x)=>v+(Number(x.discount)||0),0);if(unit){a.priceSum+=unit;a.priceCount++}a.entries.push({runId:r.id,runName:r.name,date:r.date||'',route:r.route||'',qty,total:groupTotal,paid:groupPaid,leaderId:c.id,receipts:group.flatMap(x=>x.receipts||[])});});return {run:r,accounts:[...accountMap.values()]};});window.financeAccounts=runGroups.flatMap(x=>x.accounts);let financeIndex=0;$('financeList').innerHTML=runGroups.length?runGroups.map(({run,accounts})=>{const runTotal=accounts.reduce((v,a)=>v+a.total,0),runPaid=accounts.reduce((v,a)=>v+a.paid,0),runDiscount=accounts.reduce((v,a)=>v+a.discount,0);return `<details class="card" style="margin-bottom:12px"><summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:8px"><span style="font-size:26px">🧳</span><span style="flex:1"><strong>${esc(run.name||'اجرای بدون عنوان')}</strong><small class="muted" style="display:block">${accounts.length} مشتری · مانده ${money(Math.max(0,runTotal-runPaid))}</small></span><span style="color:var(--gold)">⌄</span></summary><div style="padding:8px 4px"><div class="stats"><div class="stat"><span>مجموع بدهی مشتریان</span><b>${money(runTotal)}</b></div><div class="stat"><span>مجموع دریافتی‌ها</span><b>${money(runPaid)}</b></div><div class="stat"><span>مجموع هزینه‌ها</span><b>${money((data.costs||[]).filter(c=>c.runId===run.id).reduce((v,c)=>v+(Number(c.amount)||0),0))}</b></div><div class="stat"><span>مجموع مانده</span><b style="color:var(--red)">${money(Math.max(0,runTotal-runPaid))}</b></div><div class="stat"><span>سود کل تا این لحظه</span><b>${money(runTotal-(data.costs||[]).filter(c=>c.runId===run.id).reduce((v,c)=>v+(Number(c.amount)||0),0))}</b></div><div class="stat"><span>مجموع تخفیف‌ها</span><b>${money(runDiscount)}</b></div></div><h3>گردش مالی مسافران و لیست · ${esc(run.name||'')}</h3>${accounts.map(a=>{const i=financeIndex++;return `<div class="customer"><div class="customer-head"><strong>${esc(a.name)}</strong><span class="status">${a.count} نفر</span></div><div class="muted">تلفن: ${esc(a.phone||'ثبت نشده')}</div><div class="stats"><div class="stat"><span>میانگین قیمت هر نفر</span><b>${money(a.priceCount?a.priceSum/a.priceCount:0)}</b></div><div class="stat"><span>مجموع قابل پرداخت</span><b>${money(a.total)}</b></div><div class="stat"><span>مجموع پرداختی</span><b>${money(a.paid)}</b></div><div class="stat"><span>مجموع تخفیف این مشتری</span><b>${money(a.discount)}</b></div></div><div class="run-item"><strong>مانده حساب</strong><strong class="balance ${Math.max(0,a.total-a.paid)===0?'zero':''}">${money(Math.max(0,a.total-a.paid))}</strong></div><div class="field" style="margin-top:12px"><label>مبلغ دریافتی (تومان)</label><input id="financePay${i}" type="number" min="1" inputmode="numeric" placeholder="مبلغ دریافتی"></div><div class="field"><label>توضیحات پرداخت (اختیاری)</label><textarea id="financeDesc${i}" rows="3"></textarea></div><div class="field"><label>افزودن فیش پرداخت (اختیاری)</label><input id="financeReceipt${i}" type="file" accept="image/*,.pdf"></div><div class="actions"><button class="btn green" onclick="addFinancePayment(${i})">ثبت پرداخت</button></div><details style="margin-top:12px"><summary style="cursor:pointer;color:var(--gold)">سوابق پرداخت</summary>${a.entries.map(e=>{const leader=run.customers.find(x=>x.id===e.leaderId),payments=leader?.payments||[];return `<div class="customer"><div class="run-item"><strong>${esc(e.runName)}</strong><span>${e.qty} نفر · ${money(e.total)}</span></div>${payments.map((p,j)=>`<div class="customer"><strong>دریافتی ${j+1}: ${money(p.amount)}</strong><div class="muted">${new Date(p.date).toLocaleString('fa-IR')}</div>${p.description?`<p>${esc(p.description)}</p>`:''}${p.receipt?`<a href="${p.receipt.data}" download="${esc(p.receipt.name)}" style="color:var(--gold)">مشاهده / دانلود فیش ${esc(p.receipt.name)}</a>`:''}</div>`).join('')}</div>`}).join('')}</details></div>`}).join('')}</div></details>`}).join(''):'<div class="empty">اطلاعات مالی پس از ثبت مشتریان نمایش داده می‌شود.</div>';}
+function saveCustomerDiscount(runId,customerId){
+ const run=[...data.runs,...data.done].find(x=>x.id===runId);
+ const customer=run&&run.customers.find(x=>x.id===customerId);
+ const input=$('customerDiscount-'+runId+'-'+customerId);
+ if(!customer||!input)return;
+ const discount=Number(input.value);
+ if(!Number.isFinite(discount)||discount<0)return alert('مبلغ تخفیف معتبر وارد کنید.');
+ const group=[customer,...(customer.leader?run.customers.filter(x=>x.groupLeaderId===customer.id):[])];
+ const gross=group.reduce((sum,x)=>sum+(Number(x.price)||Number(run.tourPrice)||0),0);
+ const existingOtherDiscounts=group.filter(x=>x.id!==customer.id).reduce((sum,x)=>sum+(Number(x.discount)||0),0);
+ if(discount+existingOtherDiscounts>gross)return alert('مجموع تخفیف نمی‌تواند از مبلغ کل بیشتر باشد.');
+ customer.discount=discount;
+ save();
+ alert('تخفیف با موفقیت ثبت شد.');
+}
+function toggleCustomerShare(runId,customerId){const el=$('share-'+runId+'-'+customerId);if(el)el.style.display=el.style.display==='none'?'flex':'none';}
+function customerShareText(runId,customerId){const run=[...data.runs,...data.done].find(x=>x.id===runId);if(!run)return '';const c=run.customers.find(x=>x.id===customerId);if(!c)return '';const members=c.leader?run.customers.filter(x=>x.groupLeaderId===c.id):[];const group=[c,...members];const qty=c.leader?Math.max(1,Number(c.groupSize)||members.length+1):1;const unit=Number(c.price)||Number(run.tourPrice)||0;const gross=group.reduce((v,x)=>v+(Number(x.price)||Number(run.tourPrice)||0),0);const discount=group.reduce((v,x)=>v+(Number(x.discount)||0),0);const due=group.reduce((v,x)=>v+total(x),0);const paid=group.reduce((v,x)=>v+(Number(x.paid)||0),0);const remaining=Math.max(0,due-paid);return `سلام، وقت بخیر\n\nنام تور: ${run.name||'—'}\nتاریخ تور: ${run.date||'—'}\nتعداد نفرات: ${qty}\nقیمت تور هر نفر: ${money(unit)}\nمجموع مبلغ تور قبل از تخفیف: ${money(gross)}\nمجموع تخفیف: ${money(discount)}\nمبلغ نهایی پس از تخفیف: ${money(due)}\nمجموع پرداخت‌شده: ${money(paid)}\nمانده قابل پرداخت: ${money(remaining)}\n\nلطفاً مانده قابل پرداخت را به یکی از شماره کارت‌های زیر واریز فرمایید:\n6219861083357417\nبه نام: امین فرطوسی\n\nبا سپاس از همراهی شما ❤️`; }
+function shareCustomer(runId,customerId,channel){
+ const message=customerShareText(runId,customerId);if(!message)return;
+ const run=[...data.runs,...data.done].find(x=>x.id===runId),c=run?.customers.find(x=>x.id===customerId);if(!c)return;
+ let phone=String(c.phone||'').trim().replace(/[^0-9+]/g,'');
+ if(!phone){phone=String(prompt('شماره موبایل مشتری را وارد کن:','')||'').trim().replace(/[^0-9+]/g,'');if(!phone)return;}
+ const international=phone.startsWith('+')?phone.slice(1):(phone.startsWith('0')?'98'+phone.slice(1):phone);
+ const encoded=encodeURIComponent(message);
+ if(channel==='whatsapp'){
+  window.open('https://wa.me/'+international+'?text='+encoded,'_blank','noopener');
+ }else if(channel==='telegram'){
+  // تلگرام صفحه انتخاب مخاطب/گفتگو را با متن آماده باز می‌کند.
+  window.open('https://t.me/share/url?url=&text='+encoded,'_blank','noopener');
+ }else if(channel==='sms'){
+  const isiOS=/iPad|iPhone|iPod/i.test(navigator.userAgent);
+  const separator=isiOS?'&':'?';
+  window.location.href='sms:'+phone+separator+'body='+encoded;
+ }else if(navigator.share){navigator.share({text:message}).catch(()=>{});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(message).then(()=>alert('متن پیام کپی شد؛ می‌توانی آن را در پیام‌رسان دلخواه ارسال کنی.'));}
+ else{prompt('متن پیام را کپی کن:',message);}
+}
+
+async function addFinancePayment(index){const a=window.financeAccounts[index],input=$('financePay'+index),amount=Number(input&&input.value),desc=$('financeDesc'+index)?.value.trim()||'',file=$('financeReceipt'+index)?.files?.[0];if(!a||!Number.isFinite(amount)||amount<=0)return alert('مبلغ پرداختی معتبر وارد کنید.');if(file&&file.size>4*1024*1024)return alert('حجم فیش نباید بیشتر از ۴ مگابایت باشد.');let receipt=null;if(file){try{receipt=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve({name:file.name,type:file.type||'application/octet-stream',data:reader.result});reader.onerror=reject;reader.readAsDataURL(file)})}catch(e){return alert('خواندن فیش با خطا مواجه شد.')}}let remaining=amount,recorded=0;for(const e of a.entries){if(remaining<=0)break;const run=[...data.runs,...data.done].find(x=>x.id===e.runId);if(!run)continue;const leader=run.customers.find(x=>x.id===e.leaderId);if(!leader)continue;const group=[leader,...run.customers.filter(x=>x.groupLeaderId===leader.id)];let due=group.reduce((v,c)=>v+balance(c),0);let applied=Math.min(due,remaining);if(applied<=0)continue;let left=applied;group.forEach(member=>{if(left<=0)return;const part=Math.min(balance(member),left);member.paid=(Number(member.paid)||0)+part;left-=part;});leader.payments=leader.payments||[];leader.payments.push({amount:applied,description:desc,date:new Date().toISOString(),receipt});recorded+=applied;remaining-=applied;}if(recorded<=0)return alert('مانده بدهی برای ثبت پرداخت وجود ندارد.');if(remaining>0)alert('مبلغ پرداختی از مانده کل بیشتر بود؛ فقط '+money(recorded)+' ثبت شد.');save();}
+
+// تقویم شمسی تاریخ اجرای تور
+const runDateFmt=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'});
+const runDateParts=d=>Object.fromEntries(runDateFmt.formatToParts(d).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]));
+const runMonthNames=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+let runCalendarYear=0,runCalendarMonth=0;
+const runFa=n=>String(n).replace(/[0-9]/g,c=>'۰۱۲۳۴۵۶۷۸۹'[Number(c)]);
+function runMonthStart(y,m){const now=new Date();for(let delta=-380;delta<=380;delta++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+delta);const q=runDateParts(d);if(q.year===y&&q.month===m&&q.day===1)return d;}return new Date();}
+function runDateText(d){const q=runDateParts(d);return [q.year,q.month,q.day].map(v=>String(v).padStart(2,'0')).join('/').replace(/[0-9]/g,c=>'۰۱۲۳۴۵۶۷۸۹'[Number(c)]);}
+function renderRunCalendar(){
+ const box=$('jalaliPicker');if(!box)return;
+ const first=runMonthStart(runCalendarYear,runCalendarMonth);let days=0;
+ for(let i=1;i<=32;i++){const q=runDateParts(new Date(first.getFullYear(),first.getMonth(),first.getDate()+i-1));if(q.year===runCalendarYear&&q.month===runCalendarMonth)days=i;}
+ const offset=(first.getDay()+1)%7,selected=$('tourDate').value;
+ let html='<div class="jalali-head"><button type="button" id="runPrevMonth">‹</button><strong class="jalali-month">'+runMonthNames[runCalendarMonth-1]+' '+runFa(runCalendarYear)+'</strong><button type="button" id="runNextMonth">›</button></div><div class="jalali-grid">'+['ش','ی','د','س','چ','پ','ج'].map(x=>'<span>'+x+'</span>').join('');
+ for(let i=0;i<offset;i++)html+='<span></span>';
+ for(let day=1;day<=days;day++){const d=new Date(first.getFullYear(),first.getMonth(),first.getDate()+day-1),v=runDateText(d);html+='<button type="button" data-run-day="'+day+'" class="'+(v===selected?'selected':'')+'">'+runFa(day)+'</button>';}
+ html+='</div><div class="jalali-foot"><button type="button" class="btn secondary" id="runCalendarToday">امروز</button><button type="button" class="btn secondary" id="runCalendarClose">بستن</button></div>';
+ box.innerHTML=html;
+ $('runPrevMonth').onclick=()=>{runCalendarMonth--;if(runCalendarMonth<1){runCalendarMonth=12;runCalendarYear--;}renderRunCalendar();};
+ $('runNextMonth').onclick=()=>{runCalendarMonth++;if(runCalendarMonth>12){runCalendarMonth=1;runCalendarYear++;}renderRunCalendar();};
+ box.querySelectorAll('[data-run-day]').forEach(b=>b.onclick=()=>{const d=new Date(first.getFullYear(),first.getMonth(),first.getDate()+Number(b.dataset.runDay)-1);$('tourDate').value=runDateText(d);box.hidden=true;});
+ $('runCalendarToday').onclick=()=>{$('tourDate').value=runDateText(new Date());box.hidden=true;};
+ $('runCalendarClose').onclick=()=>box.hidden=true;
+}
+$('openJalali').addEventListener('click',()=>{const q=runDateParts(new Date());runCalendarYear=q.year;runCalendarMonth=q.month;const val=$('tourDate').value.match(/[0-9۰-۹]+/g);if(val&&val.length>=2){const nums=val.map(x=>Number(x.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c))));if(nums[0]>1000&&nums[1]>=1&&nums[1]<=12){runCalendarYear=nums[0];runCalendarMonth=nums[1];}}$('jalaliPicker').hidden=false;renderRunCalendar();});
+$('tourDate').addEventListener('click',()=> $('openJalali').click());
+render();
+// پشتیبان‌گیری خودکار هنگام رفتن صفحه به پس‌زمینه یا بستن آن
+function flushAutoSave(){
+ try{localStorage.setItem('tour_manager_v1',JSON.stringify(data));}
+ catch(e){const status=$('saveStatus');if(status){status.textContent='! ذخیره خودکار ناموفق بود';status.style.color='var(--red)';}}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushAutoSave();});
+window.addEventListener('pagehide',flushAutoSave);
+// یادآوری محدودیت نسخه آفلاین و آمادگی برای PWA
+if(!('serviceWorker' in navigator)){const status=$('saveStatus');if(status)status.title='این نسخه HTML آفلاین است؛ نصب PWA پس از میزبانی امن HTTPS و افزودن Service Worker انجام می‌شود.';}
+</script></body></html>
